@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Now | LuxeDining</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Shared Stylesheet (buttons, modals, card wrappers) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Roboto:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #1a1a1a;
+      --bg-secondary: #242424;
+      --gold: #c8903c;
+      --gold-hover: #e5b85a;
+      --text-light: #f5f5f5;
+      --text-muted: #aaaaaa;
+    }
+
+    body {
+      font-family: 'Lora', serif;
+      background: var(--bg-primary);
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: #111;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .navbar-brand img {
+      width: 90px;
+    }
+
+    .nav-link {
+      color: var(--text-light) !important;
+      font-weight: 500;
+      position: relative;
+      margin: 0 10px;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-hover) !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: .3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown */
+    .premium-dropdown {
+      background: #1f1f1f;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+    }
+
+    .premium-dropdown .dropdown-item {
+      color: #fff;
+      padding: 12px 20px;
+    }
+
+    .premium-dropdown .dropdown-item:hover {
+      background: none;
+      color: var(--gold);
+    }
+
+    /* HERO */
+    .hero {
+
+      height: 50vh;
+      background: url('./images/o3.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero h1 {
+      position: relative;
+      font-size: 3.5rem;
+      text-align: center;
+      color: #ffd89f;
+      /* color: var(--gold); */
+    }
+
+    /* BUTTONS */
+    .btn-gold {
+      background-color: #ffcc80;
+      border-color: #c8903c;
+      color: #1a1a1a;
+      font-weight: 700;
+      padding: 12px 30px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      transform: translateY(-2px);
+      color: black;
+      text-decoration: none;
+    }
+
+    /* DISH CARDS */
+    .dish-card {
+      height: 100%;
+      background: var(--bg-primary);
+      border: 1px solid #333;
+      border-radius: 10px;
+      overflow: visible;   /* must be visible so the circular + button isn't clipped */
+      margin-bottom: 20px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(200, 144, 60, 0.3);
+    }
+
+    .dish-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      filter: brightness(0.85);
+      transition: transform 0.4s, filter 0.4s;
+      border-radius: 10px 10px 0 0;  /* re-apply rounding since card no longer clips */
+    }
+
+    .dish-card:hover img {
+      transform: scale(1.05);
+      filter: brightness(1);
+    }
+
+    /* ORDER FORM */
+    .order-form {
+
+      background: var(--bg-secondary);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .input-field {
+      background: #333;
+      color: #f5f5f5;
+      border: 1px solid #444;
+      padding: 12px;
+      border-radius: 8px;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    .input-field:focus {
+      border-color: var(--gold);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(200, 144, 60, 0.5);
+    }
+
+    .confirm-msg {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: var(--gold);
+      color: #1a1a1a;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    /* RECEIPT MODAL */
+    #receiptModal .modal-content {
+      background: var(--bg-secondary);
+      color: var(--text-light);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      border: 2px solid var(--gold);
+      font-family: 'Lora', serif;
+    }
+
+    #receiptModal h5 {
+      color: var(--gold);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    #receiptModal p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    #receiptModal p strong {
+      color: var(--text-light);
+      width: 120px;
+      display: inline-block;
+    }
+
+    #receiptModal .btn-gold {
+      margin-top: 15px;
+    }
+
+    #receiptModal .btn-secondary {
+      margin-top: 10px;
+    }
+
+    h2,
+    h5 {
+      color: #ffd89f;
+
+    }
+
+    /* <---footer---> */
+
+    footer {
+      background-color: #1a1a1a !important;
+      border-top: 1px solid #333;
+      padding-top: 40px !important;
+      padding-bottom: 40px !important;
+    }
+
+    footer h5 {
+      color: #ffd89f;
+      margin-bottom: 20px;
+    }
+
+    footer p {
+      color: #aaaaaa;
+    }
+
+    footer a {
+      color: #f5f5f5 !important;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      text-decoration: none;
+      color: #c8903c !important;
+
+    }
+
+    /* ===== PRINT-ONLY RECEIPT STYLES ===== */
+    @media print {
+
+      /* 1. Remove page margins imposed by browser */
+      @page {
+        margin: 15mm;
+        size: A4 portrait;
+      }
+
+      /* 2. Hide the entire page body content */
+      body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        visibility: hidden !important;
+      }
+
+      /* 3. Hide Bootstrap modal chrome (backdrop, dialog wrapper, scroll container) */
+      .modal,
+      .modal-dialog,
+      .modal-backdrop,
+      .modal-open {
+        overflow: visible !important;
+      }
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      /* 4. Make ONLY the receipt modal-content visible and positioned for print */
+      #receiptModal {
+        display: block !important;
+        visibility: visible !important;
+        position: static !important;
+        overflow: visible !important;
+        background: none !important;
+      }
+
+      #receiptModal .modal-dialog {
+        visibility: visible !important;
+        position: static !important;
+        margin: 0 auto !important;
+        max-width: 560px !important;
+        transform: none !important;
+      }
+
+      /* 5. The receipt card — clean white, no shadow, no border, centered */
+      #receiptModal .modal-content {
+        visibility: visible !important;
+        position: static !important;       /* NOT fixed — prevents per-page repetition */
+        display: block !important;
+        width: 100% !important;
+        max-width: 560px !important;
+        margin: 0 auto !important;
+        padding: 24px !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;          /* Keep all receipt content together */
+        break-inside: avoid;
+      }
+
+      /* 6. Make all children visible */
+      #receiptModal .modal-content,
+      #receiptModal .modal-content * {
+        visibility: visible !important;
+      }
+
+      /* 7. Typography adjustments for print */
+      #receiptModal .modal-content h2 {
+        color: #b8741e !important;
+        font-size: 26px !important;
+        margin-bottom: 4px !important;
+      }
+
+      #receiptModal .modal-content p,
+      #receiptModal .modal-content span,
+      #receiptModal .modal-content div {
+        color: #000000 !important;
+      }
+
+      /* 8. Dashed dividers readable in black ink */
+      #receiptModal .modal-content [style*="border-top: 1px dashed"],
+      #receiptModal .modal-content [style*="border-bottom: 1px dashed"] {
+        border-color: #888 !important;
+        color: #000 !important;
+      }
+
+      /* 9. Items table rows */
+      #receiptItemsTable [style*="border-bottom"] {
+        border-color: #bbbbbb !important;
+      }
+      #receiptItemsTable span {
+        color: #000000 !important;
+      }
+
+      /* 10. Notes box */
+      #recNotes {
+        background: #f4f4f4 !important;
+        border: 1px solid #ccc !important;
+        color: #000 !important;
+        min-height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      /* 11. Items table scroll container — remove scrolling constraint */
+      #receiptItemsTable {
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      /* 12. "Thank you" footer divider */
+      .receipt-footer {
+        border-color: #b8741e !important;
+        color: #444 !important;
+      }
+
+      /* 13. Hide Print + Close buttons — not needed in print output */
+      .receipt-actions {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark py-3">
+    <a class="navbar-brand" href="index.html">
+      <img src="images/lo-removebg-preview.png" alt="logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ml-auto align-items-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">Menu</a>
+          <div class="dropdown-menu premium-dropdown">
+            <a class="dropdown-item" href="appetizers.html">Starters</a>
+            <a class="dropdown-item" href="signature-dish.html">Main Course</a>
+            <a class="dropdown-item" href="desserts.html">Desserts</a>
+            <a class="dropdown-item" href="fine-wines.html">Drinks & Beverages</a>
+            <a class="dropdown-item" href="salads.html">Salads</a>
+          </div>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="about.html">About</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+
+        <li class="nav-item ml-lg-3">
+                <a href="order.html" class="navbar-cart-btn" title="Order Now" aria-label="Order Now">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                  </svg>
+                </a>
+              </li>
+
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Place Your Order</h1>
+  </section>
+
+  <!-- MOST SELLING ITEMS + ORDER FORM -->
+  <section class="container py-5">
+    <div class="row">
+      <!-- LEFT: Most Selling Items -->
+      <div class="col-lg-6 mb-4">
+        <h2 class="mb-4">Most Selling Items</h2>
+        <div class="row">
+          <!-- 4 Dish Cards -->
+          <div class="col-md-6 mb-4">
+            <div class="dish-card">
+              <img src="./images/Stuffed Chicken.jpg" alt="Chef's Special">
+              <div class="p-3">
+                <h5 style="color:#c8903c;">Chef's Special</h5>
+                <p style="color:#aaaaaa;">$100</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="dish-card">
+              <img src="./images/Mocktail.jpg" alt="Fine Wines">
+              <div class="p-3">
+                <h5 style="color:#c8903c;">Fine Wines</h5>
+                <p style="color:#aaaaaa;">$30</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="dish-card">
+              <img src="./images/Cheesecake.jpg" alt="Gourmet Dessert">
+              <div class="p-3">
+                <h5 style="color:#c8903c;">Gourmet Dessert</h5>
+                <p style="color:#aaaaaa;">$8.25</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 mb-4">
+            <div class="dish-card">
+              <img src="./images/Asian Salad.jpg" alt="Signature Salad">
+              <div class="p-3">
+                <h5 style="color:#c8903c;">Signature Salad</h5>
+                <p style="color:#aaaaaa;">$5.75</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Order Form -->
+      <div class="col-lg-6">
+        <h2 class="mb-4 text-center">Fill Your Details</h2>
+        <form id="orderForm" class="order-form">
+          <input type="text" class="input-field" id="name" placeholder="Full Name" required>
+          <input type="email" class="input-field" id="email" placeholder="Email Address" required>
+          <input type="tel" class="input-field" id="phone" placeholder="Phone Number" required>
+          <input type="text" class="input-field" id="address" placeholder="Delivery Address" required>
+          <div style="display: none;">
+            <select class="input-field" id="dishSelect" required>
+              <option value="">Select Dish</option>
+              <option>Chef's Special</option>
+              <option>Fine Wines</option>
+              <option>Gourmet Dessert</option>
+              <option>Signature Salad</option>
+            </select>
+            <input type="number" class="input-field" id="quantity" placeholder="Quantity" value="1" min="1" required>
+          </div>
+
+          <div id="orderSummary" class="p-3 mb-3" style="background: #1f1f1f; border: 1px solid #c8903c; border-radius: 8px;">
+            <h5 style="color: #ffd89f; font-size: 1.1rem; margin-bottom: 12px; border-bottom: 1px solid #333; padding-bottom: 8px;">Order Summary</h5>
+            <div id="summaryItemsList" style="color: #aaaaaa; font-size: 0.95rem;">
+              <p style="font-style: italic; margin-bottom: 0;">No items selected. Click the "+" on any item card on the left to add items.</p>
+            </div>
+            <div class="d-flex justify-content-between mt-3" style="font-weight: bold; border-top: 1px solid #333; padding-top: 8px; color: #ffd89f; font-size: 1.1rem;">
+              <span>Total Price:</span>
+              <span id="summaryTotalVal">$0.00</span>
+            </div>
+          </div>
+
+          <textarea class="input-field" id="notes" rows="4" placeholder="Additional Notes"></textarea>
+          <button type="submit" class="btn-gold btn-block">Place Order</button>
+          <div id="confirmMsg" class="confirm-msg">✅ Your order has been placed successfully!</div>
+        </form>
+
+        <!-- Receipt Modal -->
+        <div class="modal fade" id="receiptModal" tabindex="-1" role="dialog" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content" style="border: 2px solid var(--gold); border-radius: 15px;">
+              
+              <!-- Receipt Header -->
+              <div class="text-center mb-4 receipt-header">
+                <h2 style="color: var(--gold); font-family: 'Lora', serif; font-weight: 700; margin-bottom: 2px;">LuxeDining</h2>
+                <p style="color: var(--text-muted); font-size: 0.85rem; font-style: italic; margin-bottom: 15px;">Where Fine Dining Meets Elegance</p>
+                <div style="border-top: 1px dashed var(--gold); border-bottom: 1px dashed var(--gold); padding: 8px 0; font-size: 0.9rem; color: var(--text-light);" class="d-flex justify-content-between">
+                  <span><strong>Order #:</strong> <span id="recOrderNum"></span></span>
+                  <span><strong>Date:</strong> <span id="recDate"></span></span>
+                </div>
+              </div>
+
+              <!-- Customer Info -->
+              <div class="mb-3 receipt-customer-info" style="font-size: 0.9rem; line-height: 1.4; border-bottom: 1px dashed #444; padding-bottom: 12px;">
+                <p style="margin-bottom: 5px; white-space: nowrap;"><strong>Customer Details:</strong></p>
+                <p style="margin-bottom: 3px; color: var(--text-muted);"><strong>Name:</strong> <span id="recName" style="color: var(--text-light);"></span></p>
+                <p style="margin-bottom: 3px; color: var(--text-muted);"><strong>Email:</strong> <span id="recEmail" style="color: var(--text-light);"></span></p>
+                <p style="margin-bottom: 3px; color: var(--text-muted);"><strong>Phone:</strong> <span id="recPhone" style="color: var(--text-light);"></span></p>
+                <p style="margin-bottom: 3px; color: var(--text-muted);"><strong>Address:</strong> <span id="recAddress" style="color: var(--text-light);"></span></p>
+              </div>
+
+              <!-- Items Table -->
+              <div class="mb-3">
+                <p style="margin-bottom: 8px; text-align: center;"><strong>Items Ordered:</strong></p>
+                <div id="receiptItemsTable" style="font-size: 0.9rem; max-height: 200px; overflow-y: auto;">
+                  <!-- Dynamically populated in java.js -->
+                </div>
+                <!-- Legacy hidden field for older scripts if needed -->
+                <span id="recDish" style="display: none;"></span>
+              </div>
+
+              <!-- Total & Notes -->
+              <div class="mb-3 pt-2" style="border-top: 1px dashed #444; font-size: 0.9rem; line-height: 1.4;">
+                <div class="d-flex justify-content-between" style="font-size: 1.1rem; font-weight: 700; color: #ffd89f;">
+                  <span>Total Price:</span>
+                  <span>$<span id="recPrice"></span></span>
+                </div>
+                <div class="mt-3" style="color: var(--text-muted);">
+                  <p style="margin-bottom: 3px;"><strong>Additional Notes:</strong></p>
+                  <p id="recNotes" style="color: var(--text-light); font-style: italic; background: #1f1f1f; border: 1px solid #333; padding: 8px; border-radius: 5px; font-size: 0.85rem; min-height: 35px;"></p>
+                </div>
+              </div>
+
+              <!-- Footer message -->
+              <div class="text-center mt-3 pt-3 receipt-footer" style="border-top: 1px dashed var(--gold); font-size: 0.9rem; font-style: italic; color: var(--text-muted);">
+                Thank you for dining with LuxeDining!
+              </div>
+
+              <!-- Print/Close Actions -->
+              <div class="mt-4 receipt-actions">
+                <button class="btn btn-gold btn-block" onclick="window.print()">🖨 Print Receipt</button>
+                <button class="btn btn-secondary btn-block mt-2" data-dismiss="modal">Close</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center">
+    <div class="container">
+      <h5>Restaurant Elegance</h5>
+      <p>Luxury dining experience inspired by passion & perfection.</p>
+      <div class="mt-3">
+        <a href="index.html" class="mx-2">Home</a>
+        <a href="about.html" class="mx-2">About</a>
+        <a href="contact.html" class="mx-2">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script src="java.js"></script>
+
+  <script>
+    // Dish prices
+    const dishPrices = {
+      "Chef's Special": 25,
+      "Fine Wines": 30,
+      "Gourmet Dessert": 18,
+      "Signature Salad": 20
+    };
+    window.dishPrices = dishPrices;
+
+    document.getElementById('orderForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Collect form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const selectedDish = document.getElementById('dishSelect').value;
+      const quantity = parseInt(document.getElementById('quantity').value) || 1;
+      const notes = document.getElementById('notes').value || "None";
+
+      // Generate order number and date
+      const orderNum = Math.floor(Math.random() * 9000) + 1000;
+      const date = new Date().toLocaleString();
+
+      // Fill customer fields
+      document.getElementById('recOrderNum').textContent = orderNum;
+      document.getElementById('recDate').textContent = date;
+      document.getElementById('recName').textContent = name;
+      document.getElementById('recEmail').textContent = email;
+      document.getElementById('recPhone').textContent = phone;
+      document.getElementById('recAddress').textContent = address;
+      document.getElementById('recNotes').textContent = notes;
+
+      // Build itemized receipt table from orderItems (java.js global)
+      const itemsTable = document.getElementById('receiptItemsTable');
+      itemsTable.innerHTML = '';
+
+      let grandTotal = 0;
+      const itemsState = (typeof orderItems !== 'undefined') ? orderItems : {};
+      const itemKeys = Object.keys(itemsState);
+
+      if (itemKeys.length > 0) {
+        // Header row
+        const header = document.createElement('div');
+        header.className = 'd-flex justify-content-between';
+        header.style.cssText = 'padding: 5px 0; border-bottom: 1px solid #444; font-weight: 700; font-size: 0.8rem; color: #aaaaaa; text-transform: uppercase; letter-spacing: 0.05em;';
+        header.innerHTML = '<span style="flex: 2;">Item</span><span style="flex: 1; text-align: center;">Qty</span><span style="flex: 1; text-align: right;">Price</span>';
+        itemsTable.appendChild(header);
+
+        itemKeys.forEach(function(itemName) {
+          const item = itemsState[itemName];
+          const lineTotal = item.price * item.quantity;
+          grandTotal += lineTotal;
+
+          const row = document.createElement('div');
+          row.className = 'd-flex justify-content-between align-items-center';
+          row.style.cssText = 'padding: 7px 0; border-bottom: 1px solid #2d2d2d;';
+          row.innerHTML =
+            '<span style="flex: 2; color: #f5f5f5;">' + itemName + '</span>' +
+            '<span style="flex: 1; text-align: center; color: #c8903c;">x' + item.quantity + '</span>' +
+            '<span style="flex: 1; text-align: right; color: #f5f5f5;">$' + lineTotal.toFixed(2) + '</span>';
+          itemsTable.appendChild(row);
+        });
+
+        // Legacy: keep recDish hidden text for cleanup listener
+        document.getElementById('recDish').textContent = itemKeys.map(function(n) {
+          return n + ' x' + itemsState[n].quantity;
+        }).join(', ');
+
+      } else {
+        // Fallback: single dish from dropdown
+        const lineTotal = (dishPrices[selectedDish] || 0) * quantity;
+        grandTotal = lineTotal;
+
+        const header = document.createElement('div');
+        header.className = 'd-flex justify-content-between';
+        header.style.cssText = 'padding: 5px 0; border-bottom: 1px solid #444; font-weight: 700; font-size: 0.8rem; color: #aaaaaa; text-transform: uppercase; letter-spacing: 0.05em;';
+        header.innerHTML = '<span style="flex: 2;">Item</span><span style="flex: 1; text-align: center;">Qty</span><span style="flex: 1; text-align: right;">Price</span>';
+        itemsTable.appendChild(header);
+
+        const row = document.createElement('div');
+        row.className = 'd-flex justify-content-between align-items-center';
+        row.style.cssText = 'padding: 7px 0; border-bottom: 1px solid #2d2d2d;';
+        row.innerHTML =
+          '<span style="flex: 2; color: #f5f5f5;">' + selectedDish + '</span>' +
+          '<span style="flex: 1; text-align: center; color: #c8903c;">x' + quantity + '</span>' +
+          '<span style="flex: 1; text-align: right; color: #f5f5f5;">$' + lineTotal.toFixed(2) + '</span>';
+        itemsTable.appendChild(row);
+
+        document.getElementById('recDish').textContent = selectedDish + ' x' + quantity;
+      }
+
+      // Set grand total
+      document.getElementById('recPrice').textContent = grandTotal.toFixed(2);
+
+      // Show confirmation + modal
+      document.getElementById('confirmMsg').style.display = 'block';
+      $('#receiptModal').modal('show');
+
+      e.target.reset();
+
+      // Clear cart and checkout data from localStorage after successful order
+      localStorage.removeItem('checkoutItem');
+      localStorage.removeItem('cart');
+    });
+  </script>
+
+</body>
+
+</html>

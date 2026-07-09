@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LuxeDining | Contact Us</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Inter:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --bg-primary: #1a1a1a;
+      --bg-secondary: #242424;
+      --gold: #c8903c;
+      --gold-hover: #e5b85a;
+      --text-light: #f5f5f5;
+      --text-muted: #aaaaaa;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-light);
+      margin: 0;
+      padding: 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Lora', serif;
+      color: #ffd89f;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #111;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .navbar-brand img {
+      width: 90px;
+    }
+
+    .nav-link {
+      color: var(--text-light) !important;
+      font-weight: 500;
+      position: relative;
+      margin: 0 10px;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-hover) !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: .3s;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown */
+    .premium-dropdown {
+      background: #1f1f1f;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+    }
+
+    .premium-dropdown .dropdown-item {
+      color: #fff;
+      padding: 12px 20px;
+    }
+
+    .premium-dropdown .dropdown-item:hover {
+      background: none;
+      color: var(--gold);
+    }
+
+    /* Buttons */
+    .btn-gold {
+      background-color: #ffcc80;
+      border-color: #c8903c;
+      color: #1a1a1a;
+      font-weight: 700;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      color: #1a1a1a;
+      transform: translateY(-2px);
+    }
+
+    /* Form Inputs */
+    .input-field {
+      background: #333;
+      border: 1px solid #444;
+      padding: 12px;
+      border-radius: 8px;
+      width: 100%;
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(200, 144, 60, .4);
+    }
+
+    /* Sections */
+    .hero-section {
+      text-align: center;
+      padding: 100px 15px 50px 15px;
+    }
+
+    .hero-section p {
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .contact-info,
+    .contact-form {
+      background: var(--bg-secondary);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      margin-bottom: 30px;
+    }
+
+    .contact-form h2 {
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 10px;
+      margin-bottom: 25px;
+      color: #ffd89f;
+    }
+
+
+    /* <---footer---> */
+    footer {
+      background-color: #1a1a1a !important;
+      border-top: 1px solid #333;
+      padding-top: 40px !important;
+      padding-bottom: 40px !important;
+    }
+
+    footer h5 {
+      color: #ffd89f;
+      margin-bottom: 20px;
+    }
+
+    footer p {
+      color: #aaaaaa;
+    }
+
+    footer a {
+      color: #f5f5f5 !important;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      text-decoration: none;
+      color: #c8903c !important;
+
+    }
+
+    @media (min-width: 768px) {
+      .contact-grid {
+        display: flex;
+        gap: 30px;
+      }
+
+      .contact-info,
+      .contact-form {
+        flex: 1;
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark py-3">
+    <a class="navbar-brand" href="index.html">
+      <img src="images/lo-removebg-preview.png" alt="logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ml-auto align-items-center">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">Menu</a>
+          <div class="dropdown-menu premium-dropdown">
+            <a class="dropdown-item" href="appetizers.html">Starters</a>
+            <a class="dropdown-item" href="signature-dish.html">Main Course</a>
+            <a class="dropdown-item" href="desserts.html">Desserts</a>
+            <a class="dropdown-item" href="fine-wines.html">Drinks & Beverages</a>
+            <a class="dropdown-item" href="salads.html">Salads</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="about.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html">Contact</a>
+        </li>
+        <li class="nav-item ml-lg-3">
+                <a href="order.html" class="navbar-cart-btn" title="Order Now" aria-label="Order Now">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                  </svg>
+                </a>
+              </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <h1>Get in Touch</h1>
+    <p>We’d love to hear from you. Reach out for reservations, events, or general inquiries.</p>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="container mb-5">
+    <div class="contact-grid">
+
+      <!-- LEFT INFO -->
+      <div>
+        <div class="contact-info">
+          <h2>Visit Us</h2>
+          <p>
+            123 Luxury Avenue<br>
+            Downtown Culinary District<br>
+            Open Daily: 1PM – 1AM
+          </p>
+        </div>
+<br><br>
+        <div class="contact-info">
+          <h2>Contact Info</h2>
+          <p>📞 +92 300 1234567</p>
+          <p>✉️ reservations@luxedining.com</p>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div class="contact-form">
+        <h2>Send a Message</h2>
+        <form>
+          <input type="text" class="input-field" placeholder="Full Name" required>
+          <input type="email" class="input-field" placeholder="Email Address" required>
+          <textarea rows="5" class="input-field" placeholder="Your Message"></textarea>
+          <button class="btn-gold w-100 py-3" type="submit">Send Message</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="text-center">
+    <div class="container">
+      <h5>Restaurant Elegance</h5>
+      <p>Luxury dining experience inspired by passion & perfection.</p>
+      <div class="mt-3">
+        <a href="index.html" class="mx-2">Home</a>
+        <a href="about.html" class="mx-2">About</a>
+        <a href="contact.html" class="mx-2">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="java.js"></script>
+</body>
+
+</html>

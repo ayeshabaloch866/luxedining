@@ -1,0 +1,559 @@
+/* --- Global Styles & Typography --- */
+body {
+    font-family: 'Lora', serif;
+    color: #f5f5f5;
+    background-color: #1a1a1a;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Lora', serif;
+    font-weight: 700;
+    color: #f5f5f5;
+}
+
+a {
+    color: #c8903c;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #e5b85a;
+    text-decoration: none;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    background-color: #1a1a1a !important;
+    border-bottom: 2px solid #c8903c;
+}
+
+/* Navbar cart icon button */
+.navbar-cart-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #c8903c;
+    background: transparent;
+    color: #f5f5f5;
+    text-decoration: none;
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    flex-shrink: 0;
+}
+
+.navbar-cart-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #f5f5f5;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.25s ease;
+}
+
+.navbar-cart-btn:hover {
+    background-color: #c8903c;
+    box-shadow: 0 0 14px rgba(200, 144, 60, 0.55);
+    transform: scale(1.08);
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.navbar-cart-btn:hover svg {
+    stroke: #1a1a1a;
+}
+
+
+.navbar-brand .logo {
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4));
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand .logo:hover {
+    transform: scale(1.05);
+}
+
+.navbar-nav .nav-link {
+    color: #f5f5f5 !important;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    margin: 0 15px;
+    padding: 10px 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #c8903c;
+    transition: width 0.3s ease, left 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+.premium-dropdown {
+    background: #1f1f1f;
+    border: 1px solid #c8903c;
+    border-radius: 10px;
+    padding: 10px 0;
+    min-width: 210px;
+}
+
+.premium-dropdown .dropdown-item {
+    color: #f5f5f5;
+    padding: 12px 22px;
+    transition: .3s;
+    font-weight: 500;
+}
+
+.premium-dropdown .dropdown-item:hover {
+    background: transparent;
+    color: #c8903c;
+    padding-left: 28px;
+}
+
+
+/* --- Hero Section --- */
+.hero {
+
+    background: url('images/r1.jpg') no-repeat center center/cover;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+    z-index: 10;
+    padding: 20px;
+    background: rgba(26, 26, 26, 0.6);
+    border-radius: 10px;
+}
+
+.hero-content h1 {
+    color: #ffd89f;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.hero-content .lead {
+    color: #f5f5f5;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+/* --- Custom Gold Button Style --- */
+.btn-gold {
+    background-color: #ffcc80;
+    border-color: #c8903c;
+    /* color: #1a1a1a; 
+    font-weight: 500;
+    padding: 12px 30px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease; */
+}
+
+#btn {
+    background-color: #ffcc80;
+    border-color: #c8903c;
+    color: #1a1a1a;
+    font-weight: 500;
+    padding: 12px 30px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+    background-color: #e5b85a;
+    border-color: #e5b85a;
+    color: #1a1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(200, 144, 60, 0.5);
+}
+
+/* --- Card Section --- */
+#menu {
+    background-color: #222222;
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.card {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(200, 144, 60, 0.3);
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+    filter: brightness(0.85);
+    transition: filter 0.4s ease, transform 4s ease;
+}
+
+.card:hover .card-img-top {
+    filter: brightness(1);
+    transform: scale(1.1);
+   
+}
+
+.card-title {
+    color: #ffd89f;
+    /* Gold title */
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.card-text {
+    color: #aaaaaa;
+    font-size: 0.95em;
+}
+
+
+.carousel-item img {
+    height: 60vh;
+    object-fit: cover;
+}
+
+
+/* --- Footer --- */
+footer {
+    background-color: #1a1a1a !important;
+    border-top: 1px solid #333;
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+}
+
+footer h5 {
+    color: #ffd89f;
+    margin-bottom: 20px;
+}
+
+footer p {
+    color: #aaaaaa;
+}
+
+footer a {
+    color: #f5f5f5 !important;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: #c8903c !important;
+    /* Gold hover */
+}
+
+/* --- Premium Modal and Add to Cart Styles --- */
+.dish-card {
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #242424;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.dish-card h5, .dish-card .dish-name {
+    margin-top: 15px;
+    margin-bottom: 5px;
+    padding: 0 15px;
+}
+
+.dish-card p, .dish-card .dish-price {
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #c8903c;
+    padding: 0 15px;
+}
+
+.dish-img-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 10px 10px 0 0; /* Rounded top corners to fit card */
+}
+
+/* Position helpers for the circular add button */
+.btn-add-to-cart-circular.pos-top-right {
+    top: 12px;
+    right: 12px;
+    bottom: auto;
+    left: auto;
+}
+
+.btn-add-to-cart-circular.pos-bottom-right {
+    bottom: 12px;
+    right: 12px;
+    top: auto;
+    left: auto;
+}
+
+/* Quick visual confirmation checkmark */
+.added-success {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    color: #fff !important;
+}
+
+/* Custom Details Modal */
+.custom-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.custom-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+}
+
+.custom-modal-content {
+    position: relative;
+    background-color: #242424;
+    border: 2px solid #c8903c;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    z-index: 1060;
+    overflow: hidden;
+    animation: fadeInModal 0.3s ease-out;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.custom-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #c8903c;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1070;
+    line-height: 1;
+    transition: color 0.2s ease;
+    padding: 0;
+}
+
+.custom-modal-close:hover {
+    color: #e5b85a;
+}
+
+.custom-modal-body {
+    display: flex;
+    flex-direction: row;
+}
+
+@media (max-width: 576px) {
+    .custom-modal-body {
+        flex-direction: column;
+    }
+    .custom-modal-img-container {
+        min-height: 200px !important;
+        max-height: 250px !important;
+    }
+}
+
+.custom-modal-img-container {
+    flex: 1;
+    min-height: 350px;
+    max-height: 450px;
+}
+
+.custom-modal-img-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.custom-modal-info {
+    flex: 1.2;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.custom-modal-info h3 {
+    color: #ffd89f;
+    font-family: 'Lora', serif;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.custom-modal-info .price-text {
+    font-family: 'Lora', serif;
+    color: #c8903c;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.custom-modal-info .desc-text {
+    color: #aaaaaa;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* Quantity Selector */
+.qty-selector {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background-color: #1a1a1a;
+    padding: 4px;
+}
+
+.qty-btn {
+    background: none;
+    border: none;
+    color: #c8903c;
+    font-size: 1.2rem;
+    font-weight: bold;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, background-color 0.2s ease;
+    border-radius: 6px;
+}
+
+.qty-btn:hover {
+    color: #e5b85a;
+    background-color: rgba(200, 144, 60, 0.1);
+}
+
+.qty-val {
+    width: 30px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #f5f5f5;
+}
+
+/* Add to Cart button inside modal */
+.btn-gold.btn-add-to-cart-modal {
+    background-color: #ffcc80;
+    border-color: #c8903c;
+    color: #1a1a1a;
+    font-weight: 700;
+    padding: 10px 25px;
+    border-radius: 8px;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-gold.btn-add-to-cart-modal:hover {
+    background-color: #e5b85a;
+    transform: translateY(-2px);
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.cart-btn-icon {
+    font-size: 1.1rem;
+}
+
+/* Circular Add to Order Button — shared across all pages */
+.btn-add-to-cart-circular {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #ffcc80;
+    border: 2px solid #c8903c;
+    color: #1a1a1a;
+    font-size: 1.4rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    z-index: 10;
+    line-height: 1;
+}
+
+.btn-add-to-cart-circular:hover {
+    background-color: #e5b85a;
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(200, 144, 60, 0.6);
+    color: #1a1a1a;
+    text-decoration: none;
+}
+
+.btn-add-to-cart-circular:active {
+    transform: scale(0.95);
+}

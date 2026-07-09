@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drinks & Beverages | LuxeDining</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Roboto:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Lora', serif;
+            background: #1a1a1a;
+            color: #f5f5f5;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            background-color: #1a1a1a !important;
+            border-bottom: 2px solid #c8903c;
+            padding: 15px 0;
+        }
+
+        .navbar-brand .logo {
+            filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.5));
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand .logo:hover {
+            transform: scale(1.08);
+        }
+
+        .navbar-nav .nav-link {
+            color: #f5f5f5 !important;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            margin: 0 12px;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background-color: #c8903c;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after,
+        .navbar-nav .nav-link.active::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .premium-dropdown {
+            background: #1f1f1f;
+            border: 1px solid #c8903c;
+            border-radius: 10px;
+            padding: 10px 0;
+            min-width: 210px;
+        }
+
+        .premium-dropdown .dropdown-item {
+            color: #f5f5f5;
+            padding: 12px 22px;
+            transition: .3s;
+            font-weight: 500;
+        }
+
+        .premium-dropdown .dropdown-item:hover {
+            background: transparent;
+            color: #c8903c;
+            padding-left: 28px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            color: #ffd89f;
+        }
+/* <---btn---> */
+        .btn-gold {
+            background-color: #ffcc80;
+            border-color: #c8903c;
+            color: #1a1a1a;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-gold:hover {
+            color: black;
+            text-decoration: none;
+            background: #e5b85a;
+            transform: translateY(-2px);
+        }
+/* <---hero sec---> */
+        .hero {
+            height: 60vh;
+            background: url('images/w4.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero h1 {
+            position: relative;
+            font-size: 4rem;
+            text-align: center;
+        }
+/* <---dish card---> */
+        .gallery .dish-card {
+            height: 100%;
+            background: #242424;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            text-align: center;
+            padding-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .gallery .dish-card img {
+            width: 100%;
+            object-fit: cover;
+            height: 220px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s, filter 0.4s;
+            filter: brightness(0.85);
+        }
+
+        .gallery .dish-card img:hover {
+            transform: scale(1.05);
+            filter: brightness(1);
+        }
+
+        .gallery .dish-card h5 {
+            color: #c8903c;
+            margin: 10px 0 5px 0;
+        }
+
+        .gallery .dish-card p {
+            color: #aaaaaa;
+            margin: 0 0 5px 0;
+            font-weight: 500;
+        }
+
+        /* <---footer---> */
+        footer {
+            background-color: #1a1a1a !important;
+            /* Match main background */
+            border-top: 1px solid #333;
+            padding-top: 40px !important;
+            padding-bottom: 40px !important;
+        }
+
+        footer h5 {
+            color: #ffd89f;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            color: #aaaaaa;
+        }
+
+        footer a {
+            color: #f5f5f5 !important;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            text-decoration: none;
+            color: #c8903c !important;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark py-3">
+        <a class="navbar-brand" href="index.html"><img src="images/lo-removebg-preview.png" class="logo" width="90"></a>
+        <button class="navbar-toggler" data-toggle="collapse" data-target="#navbarNav"><span
+                class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="menuDropdown" data-toggle="dropdown">Menu</a>
+                    <div class="dropdown-menu premium-dropdown" aria-labelledby="menuDropdown">
+                        <a class="dropdown-item" href="appetizers.html">Starters</a>
+                        <a class="dropdown-item" href="signature-dish.html">Main Course</a>
+                        <a class="dropdown-item" href="desserts.html">Desserts</a>
+                        <a class="dropdown-item" href="fine-wines.html">Drinks & Beverages</a>
+                        <a class="dropdown-item" href="salads.html">Salads</a>
+                        <a class="dropdown-item" href="chefs-specials.html">Chef’s Specials</a>
+
+                    </div>
+                </li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item ml-lg-3">
+                <a href="order.html" class="navbar-cart-btn" title="Order Now" aria-label="Order Now">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <path d="M16 10a4 4 0 01-8 0"/>
+                  </svg>
+                </a>
+              </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Drinks & Beverages</h1>
+    </section>
+
+    <!-- Drinks Gallery -->
+    <section class="container py-5">
+        <h2 class="mb-4">Refreshing Choices</h2>
+        <p style="color:#aaaaaa;">
+            Enjoy our hand-selected drinks and beverages, from classic cocktails to refreshing
+            juices and premium wines. Perfectly paired with your dining experience.
+        </p>
+
+        <div class="row gallery mt-4">
+
+            <!-- 12 Drinks Cards -->
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/Red Wine.jpg" alt="Red Wine">
+                    <h5>Red Wine</h5>
+                    <p>$60</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/w2.jpg" alt="White Wine">
+                    <h5>White Wine</h5>
+                    <p>$80</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/Champagne.jpg" alt="Champagne">
+                    <h5>Champagne</h5>
+                    <p>$150</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/Mojito.jpg" alt="Mojito">
+                    <h5>Mojito</h5>
+                    <p>$9.50</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/Martini.jpg" alt="Martini">
+                    <h5>Martini</h5>
+                    <p>$8.00</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/Mango Juice.jpg" alt="Mango Juice">
+                    <h5>Mango Juice</h5>
+                    <p>$7.25</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/Orange Juice.jpg" alt="Orange Juice">
+                    <h5>Orange Juice</h5>
+                    <p>$8.25</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/Cappuccino.jpg" alt="Cappuccino">
+                    <h5>Cappuccino</h5>
+                    <p>$35</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/Espresso.jpg" alt="Espresso">
+                    <h5>Espresso</h5>
+                    <p>$35</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/Lemonade.jpg" alt="Lemonade">
+                    <h5>Lemonade</h5>
+                    <p>$25</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/ice.jpg" alt="Iced Tea">
+                    <h5>Iced Tea</h5>
+                    <p>$20</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="dish-card">
+                    <img src="images/Mocktail.jpg" alt="Mocktail">
+                    <h5>Mocktail</h5>
+                    <p>$30</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="index.html#menu" class="btn-gold">Back to Menu</a>
+            <a href="./order.html" class="btn-gold ml-3">Order Now</a>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <h5>Restaurant Elegance</h5>
+            <p>Luxury dining experience inspired by passion & perfection.</p>
+            <div class="mt-3">
+                <a href="index.html" class="mx-2">Home</a>
+                <a href="about.html" class="mx-2">About</a>
+                <a href="contact.html" class="mx-2">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="java.js"></script>
+</body>
+
+</html>
